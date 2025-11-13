@@ -1,0 +1,153 @@
+/* ---------------------------------------------------
+   GLOBAL RESET + SMOOTH UI
+--------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  
+  body {
+    padding: 0;
+    margin: 0;
+    overflow-y: scroll;
+  }
+  
+  /* ---------------------------------------------------
+     LIGHT / DARK MODE ROOT VARIABLES  
+     (Theme toggling still happens in MUI, but this improves smoothness)
+  --------------------------------------------------- */
+  
+  :root {
+    --bg: #1a0c54;
+    --text: #5d7f90;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+  }
+  
+  [data-theme='dark'] {
+    --bg: #1b64a8;
+    --text: #b1aeb8;
+    --card-bg: #2b3945;
+    --shadow: rgba(0, 0, 0, 0.3);
+  }
+  
+  /* ---------------------------------------------------
+     GLOBAL SCROLLBAR (light/dark aware)
+  --------------------------------------------------- */
+  
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--shadow);
+    border-radius: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  /* ---------------------------------------------------
+     SEARCH BAR + FILTERS LAYOUT
+  --------------------------------------------------- */
+  
+  .search-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  
+  /* Make inputs smoother */
+  .search-container .MuiTextField-root input {
+    padding: 10px 14px !important;
+  }
+  
+  /* ---------------------------------------------------
+     COUNTRY LIST GRID
+  --------------------------------------------------- */
+  
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+    margin-top: 36px;
+  }
+  
+  /* ---------------------------------------------------
+     COUNTRY CARD ENHANCEMENTS
+  --------------------------------------------------- */
+  
+  .country-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .country-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px var(--shadow);
+  }
+  
+  /* Flag Image */
+  .country-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+  
+  /* ---------------------------------------------------
+     SKELETON IMPROVEMENTS
+  --------------------------------------------------- */
+  
+  .MuiSkeleton-root {
+    border-radius: 8px !important;
+    background: linear-gradient(
+      90deg,
+      rgba(180,180,180,0.15) 0%,
+      rgba(255,255,255,0.25) 50%,
+      rgba(180,180,180,0.15) 100%
+    ) !important;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -450px 0; }
+    100% { background-position: 450px 0; }
+  }
+  
+  /* ---------------------------------------------------
+     HEADER / NAVBAR OVERRIDES
+  --------------------------------------------------- */
+  
+  .app-header {
+    box-shadow: 0 2px 6px var(--shadow) !important;
+  }
+  
+  .app-title {
+    font-weight: 700 !important;
+  }
+  
+  /* ---------------------------------------------------
+     RESPONSIVE TWEAKS
+  --------------------------------------------------- */
+  
+  @media (max-width: 480px) {
+    .search-container {
+      flex-direction: column;
+    }
+  }  
